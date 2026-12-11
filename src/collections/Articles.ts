@@ -25,7 +25,9 @@ const isStaff: Access = ({ req }) => req.user?.collection === 'admins' || req.us
 const invalidate = () => {
   try {
     revalidateTag(ARTICLES_TAG, 'max')
-    revalidatePath('/')
+    // Every public route (home, article pages, lists, sitemap, llms.txt)
+    // shows article data, so refresh them all.
+    revalidatePath('/', 'layout')
   } catch {
     // Not running inside a Next.js request (e.g. CLI seeding); the 60s ISR
     // window on the home page still picks the change up.
@@ -52,7 +54,6 @@ export const Articles: CollectionConfig = {
   versions: { drafts: true },
   hooks: {
     beforeValidate: [
-      // Stable public number used in article links (?article=N).
       // Reading time and audio duration are always derived, never typed in.
       async ({ data, originalDoc, req }) => {
         if (!data) return data
@@ -74,7 +75,7 @@ export const Articles: CollectionConfig = {
         }
         return data
       },
-      // Stable public number used in article links (?article=N).
+      // Stable public number used in article URLs (/articles/N-title).
       async ({ data, operation, req }) => {
         if (operation !== 'create' || !data || data.number) return data
         const last = await req.payload.find({

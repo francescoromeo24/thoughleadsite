@@ -32,6 +32,25 @@ const nextConfig: NextConfig = {
     root: path.resolve(dirname),
   },
   output: 'standalone',
+  // Old query-string links (?article=44, ?page=about) shared before articles
+  // had their own URLs. /articles/44 then redirects to the full canonical URL.
+  async redirects() {
+    const pages = ['articles', 'topics', 'about', 'contact', 'privacy', 'terms', 'cookies']
+    return [
+      {
+        source: '/',
+        has: [{ type: 'query', key: 'article', value: '(?<number>\\d+)' }],
+        destination: '/articles/:number',
+        permanent: true,
+      },
+      ...pages.map((page) => ({
+        source: '/',
+        has: [{ type: 'query' as const, key: 'page', value: page }],
+        destination: `/${page}`,
+        permanent: true,
+      })),
+    ]
+  },
   images: {
     loader: 'custom',
     loaderFile: './figma-image-loader.ts',

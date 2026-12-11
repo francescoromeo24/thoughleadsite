@@ -3,17 +3,17 @@
 import React from 'react';
 import { ArrowLeft } from 'lucide-react';
 
-export function PrivacyPolicyPage({ navigateToPage }: { navigateToPage: (page: string) => void }) {
+export function PrivacyPolicyPage({ navigateToPage, pageLink }: { navigateToPage: (page: string) => void; pageLink: (page: string) => any }) {
   return (
     <div className="min-h-screen bg-white">
       <div className="max-w-3xl mx-auto px-4 sm:px-6 py-12">
-        <button
-          onClick={() => navigateToPage('home')}
+        <a
+          {...pageLink('home')}
           className="inline-flex items-center space-x-2 text-[#F82B65] hover:text-[#E01E55] transition-colors group font-medium mb-10"
         >
           <ArrowLeft size={18} className="group-hover:-translate-x-1 transition-transform" />
           <span>Back to Home</span>
-        </button>
+        </a>
 
         <h1 className="text-4xl font-bold tracking-tight mb-2">Privacy Policy</h1>
         <p className="text-gray-500 mb-10">Last Updated: July 22, 2026</p>
@@ -142,17 +142,17 @@ export function PrivacyPolicyPage({ navigateToPage }: { navigateToPage: (page: s
   );
 }
 
-export function CookiePolicyPage({ navigateToPage }: { navigateToPage: (page: string) => void }) {
+export function CookiePolicyPage({ navigateToPage, pageLink }: { navigateToPage: (page: string) => void; pageLink: (page: string) => any }) {
   return (
     <div className="min-h-screen bg-white">
       <div className="max-w-3xl mx-auto px-4 sm:px-6 py-12">
-        <button
-          onClick={() => navigateToPage('home')}
+        <a
+          {...pageLink('home')}
           className="inline-flex items-center space-x-2 text-[#F82B65] hover:text-[#E01E55] transition-colors group font-medium mb-10"
         >
           <ArrowLeft size={18} className="group-hover:-translate-x-1 transition-transform" />
           <span>Back to Home</span>
-        </button>
+        </a>
 
         <h1 className="text-4xl font-bold tracking-tight mb-2">Cookie Policy</h1>
         <p className="text-gray-500 mb-10">Last Updated: July 22, 2026</p>
@@ -224,17 +224,17 @@ export function CookiePolicyPage({ navigateToPage }: { navigateToPage: (page: st
   );
 }
 
-export function TermsPage({ navigateToPage }: { navigateToPage: (page: string) => void }) {
+export function TermsPage({ navigateToPage, pageLink }: { navigateToPage: (page: string) => void; pageLink: (page: string) => any }) {
   return (
     <div className="min-h-screen bg-white">
       <div className="max-w-3xl mx-auto px-4 sm:px-6 py-12">
-        <button
-          onClick={() => navigateToPage('home')}
+        <a
+          {...pageLink('home')}
           className="inline-flex items-center space-x-2 text-[#F82B65] hover:text-[#E01E55] transition-colors group font-medium mb-10"
         >
           <ArrowLeft size={18} className="group-hover:-translate-x-1 transition-transform" />
           <span>Back to Home</span>
-        </button>
+        </a>
 
         <h1 className="text-4xl font-bold tracking-tight mb-2">Terms of Use</h1>
         <p className="text-gray-500 mb-10">Last Updated: July 22, 2026</p>

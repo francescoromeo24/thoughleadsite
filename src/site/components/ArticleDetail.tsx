@@ -2,12 +2,14 @@
 'use client';
 import React, { useRef, useState } from 'react';
 import { renderContent } from '../renderContent';
+import { linkProps } from '../links';
 import { ArrowLeft, Play, Pause, Volume2, SkipForward, SkipBack } from 'lucide-react';
 const alanGulino = '/Alan_Gulino-cropped-1.png';
 
 interface ArticleDetailProps {
   article: any;
   onBack: () => void;
+  backHref?: string;
   ImageWithFallback: any;
   onStartListening: () => void;
   isPlaying: boolean;
@@ -29,6 +31,7 @@ interface ArticleDetailProps {
 export function ArticleDetail({ 
   article, 
   onBack, 
+  backHref = '/',
   ImageWithFallback,
   onStartListening,
   isPlaying,
@@ -56,13 +59,13 @@ export function ArticleDetail({
     <div className="min-h-screen bg-white">
      {/* Back button + Copy link */}
       <div className="max-w-4xl mx-auto px-4 sm:px-6 py-8 flex items-center justify-between">
-        <button 
-          onClick={onBack}
+        <a 
+          {...linkProps(backHref, onBack)}
           className="inline-flex items-center space-x-2 text-[#F82B65] hover:text-[#E01E55] transition-colors group font-medium"
         >
           <ArrowLeft size={20} className="group-hover:-translate-x-1 transition-transform" />
-          <span>Back to Home</span>
-        </button>
+          <span>{backHref === '/' ? 'Back to Home' : 'Back'}</span>
+        </a>
         <button
           onClick={() => {
             navigator.clipboard.writeText(window.location.href);
@@ -109,8 +112,6 @@ export function ArticleDetail({
             </div>
             <div className="flex items-center gap-2 text-sm text-gray-600 flex-wrap">
               <span className="font-semibold text-gray-900">{article.author}</span>
-              <span>·</span>
-              <span>{article.authorType}</span>
               <span>·</span>
               <span>{article.date}</span>
               <span>·</span>

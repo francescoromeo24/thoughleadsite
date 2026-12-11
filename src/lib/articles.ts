@@ -44,6 +44,8 @@ export const getPublishedArticles = unstable_cache(
           excerpt: doc.excerpt,
           image,
           date: fmt.format(new Date(doc.publishAt)),
+          isoDate: new Date(doc.publishAt).toISOString(),
+          updatedAt: doc.updatedAt ? new Date(doc.updatedAt).toISOString() : new Date(doc.publishAt).toISOString(),
           readTime: doc.readTime ?? '',
           category: doc.category ?? '',
           author: doc.author ?? 'Alan Gulino',
@@ -58,3 +60,9 @@ export const getPublishedArticles = unstable_cache(
   ['published-articles'],
   { tags: [ARTICLES_TAG], revalidate: 60 },
 )
+
+// One published article by its public number, from the same cached list.
+export async function getPublishedArticle(number: number): Promise<SiteArticle | null> {
+  const articles = await getPublishedArticles()
+  return articles.find((a) => a.id === number) ?? null
+}

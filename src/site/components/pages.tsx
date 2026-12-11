@@ -5,7 +5,7 @@ import React from 'react';
 import { ArrowRight, Book, Search, Phone } from 'lucide-react';
 
 // Articles Archive Page
-export function ArticlesPage({ articles, ImageWithFallback, viewArticle }) {
+export function ArticlesPage({ articles, ImageWithFallback, viewArticle, articleLink }) {
   return (
     <div className="min-h-screen">
       {/* Page Header */}
@@ -25,10 +25,10 @@ export function ArticlesPage({ articles, ImageWithFallback, viewArticle }) {
         ) : (
           <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
             {articles.map((article) => (
-              <article
+              <a
                 key={article.id}
-                onClick={() => viewArticle(article.id)}
-                className="group cursor-pointer bg-white border border-gray-200 rounded-xl overflow-hidden hover:shadow-xl transition-all hover:border-[#F82B65]"
+                {...articleLink(article.id)}
+                className="block group cursor-pointer bg-white border border-gray-200 rounded-xl overflow-hidden hover:shadow-xl transition-all hover:border-[#F82B65]"
               >
                 <div className="relative overflow-hidden h-48 sm:h-56 bg-gray-100">
                   <ImageWithFallback
@@ -53,12 +53,12 @@ export function ArticlesPage({ articles, ImageWithFallback, viewArticle }) {
                     {article.excerpt}
                   </p>
 
-                  <button className="inline-flex items-center space-x-2 text-[#F82B65] hover:text-[#E01E55] transition-colors group font-medium text-sm">
+                  <span className="inline-flex items-center space-x-2 text-[#F82B65] hover:text-[#E01E55] transition-colors group font-medium text-sm">
                     <span>Continue reading</span>
                     <ArrowRight size={16} className="group-hover:translate-x-1 transition-transform" />
-                  </button>
+                  </span>
                 </div>
-              </article>
+              </a>
             ))}
           </div>
         )}
@@ -68,7 +68,7 @@ export function ArticlesPage({ articles, ImageWithFallback, viewArticle }) {
 }
 
 // Topics Page
-export function TopicsPage({ topics, articles, ImageWithFallback, navigateToPage, onCategorySelect = () => {} }) {
+export function TopicsPage({ topics, articles, ImageWithFallback, navigateToPage, pageLink, onCategorySelect = () => {} }) {
   return (
     <div className="min-h-screen">
       {/* Page Header */}
@@ -103,13 +103,13 @@ export function TopicsPage({ topics, articles, ImageWithFallback, navigateToPage
                   {index === 4 && "Digital transformation strategies for modern supply chain resilience."}
                 </p>
 
-                <button
-                  onClick={() => navigateToPage('articles')}
+                <a
+                  {...pageLink('articles')}
                   className="mt-2 text-sm font-medium text-[#F82B65] hover:text-[#E01E55] flex items-center gap-2"
                 >
                   <span>View all articles</span>
                   <ArrowRight size={16} />
-                </button>
+                </a>
               </div>
             );
           })}

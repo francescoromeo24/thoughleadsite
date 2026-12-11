@@ -6,13 +6,11 @@ import {
   makeSiteSettings,
   sanitizeHtmlAttribute,
 } from "@/lib/make-site-settings"
+import { SITE_DESCRIPTION, SITE_NAME, SITE_TITLE, SITE_URL } from "@/lib/site"
 import "./styles.css"
 
-const defaultTitle = "@figma/my-make-file"
-const title = makeSiteSettings.title ?? defaultTitle
-const description =
-  makeSiteSettings.description ??
-  "Built with Next.js, Payload CMS, and Tailwind CSS"
+const title = makeSiteSettings.title || SITE_TITLE
+const description = makeSiteSettings.description || SITE_DESCRIPTION
 const favicon = makeSiteSettings.icons?.icon
 const socialImage = makeSiteSettings.openGraph?.image
 const googleAnalyticsId = sanitizeHtmlAttribute(
@@ -20,10 +18,8 @@ const googleAnalyticsId = sanitizeHtmlAttribute(
 )
 
 export const metadata: Metadata = {
-  metadataBase: new URL(
-    process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000",
-  ),
-  title,
+  metadataBase: new URL(SITE_URL),
+  title: { default: title, template: `%s | ${SITE_NAME}` },
   description,
   robots:
     makeSiteSettings.robots?.index === false
@@ -31,6 +27,9 @@ export const metadata: Metadata = {
       : undefined,
   icons: favicon ? { icon: favicon } : undefined,
   openGraph: {
+    type: "website",
+    siteName: SITE_NAME,
+    locale: "en_US",
     title,
     description,
     images: socialImage ? [socialImage] : undefined,
